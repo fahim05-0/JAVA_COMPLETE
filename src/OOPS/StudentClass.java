@@ -22,7 +22,7 @@ public class StudentClass {
 
         s1.name="Fahim"; // direct access and update possible as PUBLIC
 
-       // s1.roll=10;   //givies error as private no access no update
+        // s1.roll=10;   //givies error as private no access no update
 
 
         s1.setRoll(24);  //  Setting value in PRIVATE with help of SETTER

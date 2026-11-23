@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Factorial {
     static void main(String[] args) {
         int n =input();
-        int r=fact(n);
+        long r=fact(n);
         System.out.println("Factorial of "+n+" is ="+r);
 
     }
@@ -17,7 +17,7 @@ public class Factorial {
         return scanner.nextInt();
 
     }
-    public  static  int fact(int n){
+    public  static  long fact(int n){
 
         if (n==1)
             return 1;

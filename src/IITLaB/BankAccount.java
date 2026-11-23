@@ -1,43 +1,51 @@
 package IITLaB;
-
-import jdk.dynalink.NamedOperation;
-
 class BankAccount {
-
+    // 1. Attributes (Encapsulated with private)
     private String accountHolder;
     private double balance;
-    String  accountNumber;
+    private boolean isActive;
+    private int accountNumber;
 
-
-    BankAccount(String name, double initialAmount ,String accountNumber) {
-
-        this.accountHolder =name;
-        this.balance= initialAmount;
+    // 2. Constructor
+     public BankAccount(String name, double initialBalance,int accountNumber) {
+        accountHolder = name;
         this.accountNumber=accountNumber;
-
-    }
-
-    void deposit(double ammount){
-
-        balance += ammount;
-        System.out.println(accountHolder+" deposited :$"+ammount);
-
-    }
-    void withdraw( double ammount){
-        if(balance>ammount) {
-            balance -= ammount;
-            System.out.println(accountHolder + " withdrawed :$" + ammount);
+        // Logical check: Prevent negative starting balance
+        if (initialBalance >= 0) {
+            balance = initialBalance;
+        } else {
+            balance = 0;
+            System.out.println("Invalid initial balance. Set to $0.0");
         }
-        else
-            System.out.println("withdraw amount exceeded");
-
-    }
-    void displayDetails() {
-
-        System.out.println("Account Name :"+accountHolder);
-        System.out.println("Current balance :$"+ balance);
-        System.out.println("Account number :"+accountNumber);
-
+        isActive = true;
     }
 
+    // 3. Method with Logical Validation (Deposit)
+    void deposit(double amount) {
+        // Logical AND (&&): Account must be active AND amount must be positive
+        if (isActive && amount > 0) {
+            balance += amount;
+            System.out.println("Success: Deposited $" + amount);
+        } else {
+            System.out.println("Error: Deposit amount must be greater than $0.");
+        }
+    }
+
+    // 4. New Method with Logical Operations (Withdraw)
+    void withdraw(double amount) {
+        // Check multiple conditions using &&
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Success: Withdrew $" + amount);
+        } else if (amount > balance) {
+            System.out.println("Declined: Insufficient funds! Current balance: $" + balance);
+        } else {
+            System.out.println("Error: Invalid withdrawal amount.");
+        }
+    }
+
+    // 5. Display Method (Console + Optional GUI)
+    String getDetails() {
+        return"Account Number :"+ accountNumber + "Account Holder: " + accountHolder + "\nCurrent Balance: $" + balance;
+    }
 }
