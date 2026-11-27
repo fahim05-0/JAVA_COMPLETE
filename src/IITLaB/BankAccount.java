@@ -1,51 +1,92 @@
 package IITLaB;
-class BankAccount {
-    // 1. Attributes (Encapsulated with private)
+public class BankAccount {
+    private String accountNumber;
     private String accountHolder;
+    private String gender;
     private double balance;
-    private boolean isActive;
-    private int accountNumber;
+    private double limit;
 
-    // 2. Constructor
-     public BankAccount(String name, double initialBalance,int accountNumber) {
-        accountHolder = name;
-        this.accountNumber=accountNumber;
-        // Logical check: Prevent negative starting balance
-        if (initialBalance >= 0) {
-            balance = initialBalance;
-        } else {
-            balance = 0;
-            System.out.println("Invalid initial balance. Set to $0.0");
+    public BankAccount(String accountNumber, String accountHolder, String gender, double initialDeposit) {
+
+        this.accountNumber = accountNumber;
+        this.accountHolder = accountHolder;
+        this.gender = gender;
+
+        if (initialDeposit < 100.0) {
+
+            this.balance = 0.0;
+            System.out.println("Warning: Minimum opening deposit is $100.0. Starting balance set to $0.0");
         }
-        isActive = true;
+
+        else {
+            this.balance = initialDeposit;
+        }
+
+        this.limit = gender.equals("Female") ? 5000 : 4500;
+
     }
 
-    // 3. Method with Logical Validation (Deposit)
-    void deposit(double amount) {
-        // Logical AND (&&): Account must be active AND amount must be positive
-        if (isActive && amount > 0) {
+    public void deposit(double amount) {
+
+        if (amount > 0 && amount <= 20000) {
             balance += amount;
-            System.out.println("Success: Deposited $" + amount);
-        } else {
-            System.out.println("Error: Deposit amount must be greater than $0.");
+            System.out.println("Deposited $" + amount);
         }
+        else {
+            System.out.println("Error: Deposit must be > $0 and <= $20000");
+        }
+
     }
 
-    // 4. New Method with Logical Operations (Withdraw)
-    void withdraw(double amount) {
-        // Check multiple conditions using &&
-        if (amount > 0 && amount <= balance) {
+    public void withdraw(double amount) {
+
+        if (amount <= 0) {
+            System.out.println("Error: Invalid amount");
+        }
+
+        else if (amount > limit) {
+            System.out.println("Error: Transaction limit exceeded");
+        }
+
+        else if (amount > balance) {
+            System.out.println("Error: Insufficient funds");
+        }
+
+        else {
             balance -= amount;
-            System.out.println("Success: Withdrew $" + amount);
-        } else if (amount > balance) {
-            System.out.println("Declined: Insufficient funds! Current balance: $" + balance);
-        } else {
-            System.out.println("Error: Invalid withdrawal amount.");
+            System.out.println("Withdrew $" + amount);
+        }
+
+    }
+
+    public void transferFund(BankAccount receiver, double amount) {
+        if (amount <= 0) {
+            System.out.println("Transfer declined: Invalid amount");
+        }
+        else if (amount > limit) {
+            System.out.println("Transfer declined: Limit exceeded");
+        }
+
+        else if (amount > balance) {
+            System.out.println("Transfer declined: Insufficient funds");
+        }
+
+        else {
+            balance -= amount;
+            receiver.balance += amount;
+            System.out.println("Transferred $" + amount + " to " + receiver.accountHolder);
         }
     }
 
-    // 5. Display Method (Console + Optional GUI)
-    String getDetails() {
-        return"Account Number :"+ accountNumber + "Account Holder: " + accountHolder + "\nCurrent Balance: $" + balance;
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getSummary() {
+        return "Account Number: " + accountNumber +
+                "\nHolder: " + accountHolder +
+                "\nGender: " + gender +
+                "\nBalance: $" + balance +
+                "\nLimit: " + limit;
     }
 }

@@ -1,5 +1,7 @@
 package OOPS;
 
+import org.w3c.dom.ls.LSOutput;
+
 public  class Cars {
 
     int numOfWheels;
